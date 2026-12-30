@@ -894,7 +894,54 @@ sergibarroso/wireguard-vpn-setup (MIT — watchdog, unattended updates,
 remote logging), and OWASP-style webhook guidance (raw-body HMAC,
 timing-safe compare, replay dedupe/idempotency, secret rotation).
 
-US$19 · By Joel Garland
+Premium A$20/month · By Joel Garland
+
+## Professional product information
+
+- **Product:** Xgo Decepticon Defence Bot v1000.0 — defensive protective
+  proxy for your own website/app, six firewall layers + AAA top layer,
+  military-grade *style* engineering (zero-trust, fail-closed,
+  least-privilege); not a military certification or government approval.
+- **Included:** complete defence software (`defence-bot.ts`), 43-page
+  guide/control panel (installable phone app), setup steps, simulated
+  false-attack test (19/19 blocked, 4/4 normal allowed), signed
+  hash-chained audit log.
+- **Requirements:** your own server/hosting, Node 22.6+, HTTPS in
+  production, secret keys in environment variables only, monitor mode on
+  staging first.
+- **Price:** **Standard app $10 — half the app features**;
+  **Premium A$20/month subscription — full access to everything in
+  the app**, including the complete software package: phone app plus
+  PC/Windows, Mac and Linux programs (cancel any time with Stripe;
+  PayPal still being set up) · By Joel Garland · Xgo Australia.
+- **Professional standard:** 232 test groups, fail-closed critical actions, hash-only
+  logging, honest limits stated per layer; no guarantee against every
+  possible attack — keep the app patched, MFA on, backups tested.
+
+## Premium subscription (independent — Stripe + PayPal)
+
+**👑 Premium — A$20/month full access** — [Subscribe with Stripe
+(live)](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00); PayPal checkout still being set up (see
+`PAYMENTS-DESIGN.md`)
+
+moelzy chose independent payments instead of relying on Gumroad.
+The front page (`index.html`) has one purchase button: **Premium —
+A$20/month full access · Subscribe with Stripe**, linking straight
+to his live public Stripe Payment Link (https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00).
+PayPal subscription checkout is still being set up. There is no separate Buy Now /
+one-time software button. The Premium subscription includes the
+complete package — phone app, PC/Windows software, Mac program and
+Linux program — plus full access to everything in the app, future
+updates and new defence layers while subscribed, updated Attack Test
+cases, priority support, one setup check, monthly security report
+template, up to 3 websites and early access. Standard app is $10 with
+half the app features. Pay only on the real Stripe or PayPal
+checkout — never by bank transfer, gift card or code. Stripe
+checkout is live now; PayPal is still being set up. No payment is
+taken in this app itself; payouts go to moelzy's bank through
+Stripe/PayPal, and his bank/tax/secret-key setup stays inside those
+accounts only. Cancel any time with Stripe (or PayPal once live). Full design + owner
+checklist: `PAYMENTS-DESIGN.md` (`GUMROAD-LISTING.md` is history).
 
 Open `index.html` for the picture guide, or read on.
 
@@ -904,16 +951,52 @@ The guide/control panel (`index.html`) is an installable phone app:
 `manifest.webmanifest` + `sw.js` + `icon.svg` / `icon-maskable.svg`.
 Open the live HTTPS link on your phone and tap **Install Xgo Defence app**
 (Android/Chrome), or Share → **Add to Home Screen** (iPhone/iPad). It
-opens full-screen from the home screen and the guide works offline; the
-service worker caches only this package's own static shell — never API,
-admin, account, login or checkout responses. Honest limit: the installed
+opens full-screen from the home screen and the guide works offline. In
+the app the **icon bar is hidden by default** so the page fills the
+screen: **swipe left** for the next page and **swipe right** for the
+page before (looping around all 43 pages, with a small page pill such
+as “Guide · 1 of 43 · swipe”), or tap **Show icons** to bring the
+icon bar back and tap an icon instead. Clear sideways swipes only —
+up/down scrolling still works, and swipes on buttons, links or the
+phone mockup never change the page. The service worker caches only
+this package's own static shell — never API, admin, account, login or
+checkout responses. Honest limit: the installed
 app is the guide/control panel only; the protective proxy itself still
 runs on your server (below), and install needs HTTPS, so a local preview
 file cannot install.
 
+**Designed phone app + Google Play design:** the preview's **Phone App**
+page shows the phone-sized design (portrait, one-thumb Home / Alerts /
+Layers / Buy tabs, sample data labelled) and `PHONE-APP-DESIGN.md` holds
+the full design — screens, Google Play AAB/TWA packaging, store listing
+(icon 512×512, feature graphic 1024×500, screenshots 1080×1920),
+data-safety/privacy answers, and pricing (Standard app $10 half
+access, Premium A$20/month full access including the complete
+software package;
+a Play version must use Google Play Billing). Honest limit: designed
+only — **not on Google Play yet, nothing submitted**; publishing needs
+moelzy's own developer account, signing key, name trademark check and
+store review. 232 tests.
+
+**Standard half / Premium full (app tiers):** Standard app $10 gets
+half the app features — Home protection status, basic alerts, six
+layers + AAA overview, setup steps, Attack Test summary, 1 website.
+Premium A$20/month subscription gets full access to everything in
+the app: all 43 defence pages, detailed alerts and signed audit
+history, plus future updates and new defence layers
+included while subscribed, updated Attack Test cases, priority support,
+one setup check (secrets redacted, never shared), a monthly security
+report template from the signed audit log, up to 3 websites (one-time
+covers 1), and early access to new Xgo security pages. Designed only —
+Stripe checkout is live now; cancel any time with Stripe, the app
+returns to Standard half access and the downloaded copy keeps
+working (no remote kill switch on a buyer's server). In-app tier
+locking is still being finished.
+
 ## Quick start (your server, Node 22.6+)
 
 ```bash
+npm run setup -- --host yoursite.com   # ⚡ one-click: config.json + private .env keys + vpn-setup.sh
 node --experimental-strip-types defence-bot.ts --init       # config.json + vpn-setup.sh
 node --experimental-strip-types defence-bot.ts --mfa-setup  # prints your MFA secret once
 ```
@@ -1048,6 +1131,29 @@ signed log, then switch to `"enforce"` and allowlist your own IP first.
 - `config.json`, `*.pem`, `staff1.conf`, logs and block lists are
   git-ignored. Keep secrets out of GitHub.
 
+## Simulated false-attack test
+
+Test the bot by attacking it safely yourself:
+
+```bash
+npm run simulate
+# or: node --experimental-strip-types defence-bot.ts --simulate-attacks
+```
+
+This sends 19 harmless, synthetic "false attacks" plus 4 normal-traffic
+cases **only** to a throwaway copy of the bot on 127.0.0.1 (loopback) in
+front of a fake local website. Nothing leaves the machine, no real
+malware/exploit/tool is run, and no other site is touched. Each case gets
+a fresh bot so an earlier ban cannot hide whether the next layer works on
+its own. The report prints PASS/FAIL per case with HTTP status, attacks
+blocked (19/19 at v1000.0), normal traffic allowed (4/4, no false
+positives), and exits non-zero if anything is missed or falsely blocked.
+
+Honest limit: simulated attacks only — a clean run is **not** proof that
+nobody can attack a real deployment. Keep the bot updated, start in
+monitor mode, test on your own staging site, and never point attack tests
+at a site you do not own or have written permission to test.
+
 ## Permission rules
 
 Ask first before coding: open an issue and wait for moelzy to agree.
@@ -1060,3 +1166,73 @@ using the purchased copy as intended.
 
 - **Set it up page:** the front “Set it up” button opens its own point-by-point setup page (39th page, Setup Steps wheel icon) with a labelled AI-generated realistic setup picture, seven numbered steps, the visitor → Defence Bot → website diagram, and honest military-grade-style limits (style, not certification). 212 tests.
 - **Smaller wrapping phone text:** body/headings/cards/steps/diagrams use a compact phone type scale, step/flex/grid children can shrink (`min-width:0`), long words/code wrap, and code blocks wrap instead of running off the right edge. 212 tests.
+- **Attack Test (simulated false attacks):** `npm run simulate` / `--simulate-attacks` sends 19 synthetic attacks + 4 normal cases to a throwaway loopback bot (fresh bot per case), reports PASS/FAIL with HTTP status, 19/19 blocked and 4/4 normal allowed at v1000.0, honest simulated-only limits, Attack Test preview page (41st page). 215 tests.
+- **Buy Now Gumroad button:** front-page Buy Now button linking to the Xgo Gumroad store (https://moelicious7.gumroad.com/), US$19, pay-only-on-gumroad.com warning; listing not published yet (button only), honest note in preview + README. 218 tests.
+
+- **Software design + cross-platform launchers:** `SOFTWARE-DESIGN.md`
+  (architecture, control-panel design, packaging, honest roadmap),
+  `start-windows.bat` / `start-macos.command` / `start-linux.sh` menu
+  launchers (Node.js 22.6+ check, start/setup/doctor/tests/simulate),
+  `npm run doctor` / `--doctor` install health check that never prints a
+  secret value, and a Software preview page (42nd page). Script launchers,
+  not signed native installers yet. 223 tests.
+- **Separate programs:** Phone App, Windows, Mac and Linux downloads
+  (separate ZIP each; phone is the control-panel app, engine runs on
+  server/computer). 223 tests.
+- **Phone App design (Google Play ready design):** phone-sized
+  interactive design in the preview (43rd page; Home/Alerts/Layers/Buy
+  tabs, sample data labelled) + `PHONE-APP-DESIGN.md` (screens, Play
+  AAB/TWA packaging, listing assets, data-safety draft, Play Billing
+  pricing note). Designed only — not submitted to Google Play. 228 tests.
+- **Standard half / Premium full app tiers:** Standard app $10 = half
+  the app features; Premium A$20/month subscription = full access to
+  everything in the app (locked Premium rows shown in the phone
+  preview). Design only — tier billing not live yet. 228 tests.
+- **Subscription only on the front page:** the pink Buy Now / US$19
+  one-time button was deleted at moelzy's direction; the Premium
+  A$20/month Gumroad subscription button is kept, and the complete
+  package (phone app + PC/Windows, Mac and Linux software) is
+  included in the subscription. Gumroad listing copy prepared in
+  `GUMROAD-LISTING.md` for publishing. 228 tests.
+- **Hidden icon bar + swipe pages:** the app starts with the icon bar
+  hidden (only the Show icons handle + page pill showing); swipe left
+  for the next page, swipe right for the page before, looping around
+  all 43 pages. Tap Show icons to bring the bar back. 229 tests.
+- **One-click setup:** `npm run setup -- --host yoursite.com` (or
+  “One-click setup” in the Windows/Mac/Linux launcher, or the ⚡ panel
+  on the app's Set it up page) creates `config.json` for your site in
+  monitor mode, generates strong secret keys into a private `.env`
+  (mode 600, values never printed or committed), writes `vpn-setup.sh`,
+  and lists the owner-only last steps (DNS, HTTPS certificate,
+  allowlist your IP, `npm start`). Existing files are never
+  overwritten, so re-running is safe. 231 tests.
+- **Independent payments (Stripe + PayPal):** moelzy chose not to rely
+  on Gumroad; Premium A$20/month + Standard $10 design in
+  `PAYMENTS-DESIGN.md` (Stripe Payment Links + PayPal subscription,
+  payouts to his bank inside those accounts, no secrets/card/bank
+  details in the app, checkout not live yet, no fake link). 232 tests.
+- **Stripe live:** Premium button now links to moelzy's live Stripe
+  Payment Link (https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00, A$20/month) on the front page, guide and
+  phone Buy tab; PayPal still being set up. 232 tests.
+
+## Add to your phone Home Screen
+
+Open this package's `index.html` in your phone browser, then use **Add to Home Screen** (iPhone Safari: Share button; Android Chrome: browser menu) to keep an Xgo shortcut with the rest of your apps. This is a browser shortcut, not an App Store or Google Play install: it opens the same page, needs the file or hosted page to stay where it is, and does not change the honest demo/starter limits above. It never asks for your password, card details or one-time codes.
+
+
+## Files (32 top-level entries)
+
+`.editorconfig` · `.gitattributes` · `.github` · `.gitignore` · `.gitleaks.toml` · `404.html` · `BRANCH-PROTECTION.md` · `CHANGELOG.md` · `CODE_OF_CONDUCT.md` · `CODEOWNERS` · `config.example.json` · `CONTRIBUTING.md` · `defence-bot.ts` · `GUMROAD-LISTING.md` · `icon-maskable.svg` · `icon.svg` · `index.html` · `LICENSE` · `manifest.webmanifest` · `package.json` · `PAYMENTS-DESIGN.md` · `PHONE-APP-DESIGN.md` · `PRIVACY.md` · `README.md` · `SECURITY.md` · `SOFTWARE-DESIGN.md` · `start-linux.sh` · `start-macos.command` · `start-windows.bat` · `SUPPORT.md` · `sw.js` · `test.js`
+
+The app/demo files are the starting point; the support, privacy, security, licence, changelog and GitHub permission files explain the honest demo/starter limits and how to get help. Ask first / pull request only / only moelzy merges; never send passwords, card details or one-time codes. Where a subscription is shown, pay only through the official Stripe checkout link in this README (PayPal only once the owner confirms it is live).
+
+## Support
+
+See `SUPPORT.md` for how to get help, the honest demo/starter limits, and the permission-only contribution rules (ask first, pull request only, only moelzy merges).
+
+See `PRIVACY.md` for what stays on your device, the external checkout/link rules, and the honest demo/starter limits (ask first, pull request only, only moelzy merges).
+
+
+## Package picture
+
+Xgo Defence Bot uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: Military-grade style — zero-trust, fail-closed, least-privilege; not a military certification (see AAA note).
